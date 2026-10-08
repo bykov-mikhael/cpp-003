@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(cpp-002  VERSION 1.0 DESCRIPTION "cpp-002" LANGUAGES CXX)
+project(cpp-003  VERSION 1.0 DESCRIPTION "cpp-003" LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -29,67 +29,45 @@ target_include_directories(tsk001
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 #===================================================================================================#
-#                                    Библиотека tsk002                                              #
+#                         Библиотека "Сортировка пузырьком"                                         #
 #===================================================================================================#
-add_library(tsk002 STATIC
-    include/tsk002/tsk002.cpp
+add_library(BubbleSort STATIC
+    include/bubble_sort/bubblesort.cpp
+    include/bubble_sort/bubblesort.hpp
 )
 
-target_include_directories(tsk002
+target_include_directories(BubbleSort
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 #===================================================================================================#
-#                                    Библиотека tsk003                                              #
+#                          Библиотека "Сортировка выбором"                                          #
 #===================================================================================================#
-add_library(tsk003 STATIC
-    include/tsk003/tsk003.cpp
+add_library(SelectionSort STATIC
+    include/selection_sort/selectionsort.cpp
+    include/selection_sort/selectionsort.hpp
 )
 
-target_include_directories(tsk003
-    PUBLIC
-        ${CMAKE_CURRENT_SOURCE_DIR}/include
-)
-#===================================================================================================#
-#                                    Библиотека tsk004                                              #
-#===================================================================================================#
-add_library(tsk004 STATIC
-    include/tsk004/tsk004.cpp
-)
-
-target_include_directories(tsk004
-    PUBLIC
-        ${CMAKE_CURRENT_SOURCE_DIR}/include
-)
-#===================================================================================================#
-#                                    Библиотека tsk005                                              #
-#===================================================================================================#
-add_library(tsk005 STATIC
-    include/tsk005/tsk005.cpp
-)
-
-target_include_directories(tsk005
+target_include_directories(SelectionSort
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 #===================================================================================================#
 #                               Основная программа                                                  #
 #===================================================================================================#
-add_executable(cpp-002
+add_executable(cpp-003
     src/main.cpp
 )
 
 # Подключаем библиотеки tsk001, tsk002, tsk003, tsk004
-target_link_libraries(cpp-002
+target_link_libraries(cpp-003
     PRIVATE
         tsk001
-        tsk002
-        tsk003
-        tsk004
-        tsk005
+        BubbleSort
+        SelectionSort
 )
                 
-set_target_properties(cpp-002 PROPERTIES
+set_target_properties(cpp-003 PROPERTIES
                               RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin
 )
 
@@ -100,18 +78,12 @@ enable_testing()
 
 add_executable(
     tests
-    tests/test-002.cpp
-    tests/test-004.cpp
-    tests/test-005.cpp)
+    tests/test-001.cpp)
 
 target_link_libraries(
     tests
     PRIVATE
         tsk001
-        tsk002
-        tsk003
-        tsk004
-        tsk005
         GTest::gtest_main)
 
 include(GoogleTest)

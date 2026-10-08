@@ -1,9 +1,15 @@
 #pragma once
 
-#include "iostream"
-/** Посчитать все числа от 0 до введеного числа:
- *  - четные
- *  - нечетные
- *  - кратные 7
+#include <cstddef>
+
+#include "bubble_sort/bubblesort.hpp"
+#include "selection_sort/selectionsort.hpp"
+
+float array_avg(int *array, size_t size);
+
+void sortArray(int *array, size_t size);
+
+/*
+ *(ptr)-переменная, которая хранит адрес в памяти
+ * &(ref)-безразмерная величина, ссылка на какой - либо адрес
  */
-void tsk001(int limit_to);

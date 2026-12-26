@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <cstdlib>
@@ -11,42 +12,86 @@
  * вставка, быстрая сортировка, шелла
  */
 
-constexpr size_t array_size_t = 10;
-constexpr size_t size{9};
+constexpr size_t MAX_SIZE = 999;
 
 int main() {
-  std::cout << "bubble sort" << std::endl;
-  int bubblesortarray[size]{3, 1, 7, -6, 9, 2, 6, -9, -3};
-  int *bubblesortarray_ptr{bubblesortarray};
+  std::system("clear");
 
-  // Заполение массива случайными занчениями в диапазоне -9999 до 9999
-  for (int i = 0; i < size; i++) {
-    bubblesortarray_ptr[i] =
-        rand() % (9999 + 9999 + 1) - 9999;  //(max-min+1)+min
-    std::cout << i << " => " << bubblesortarray_ptr[i] << std::endl;
-  }
+  size_t arraySize;
 
-  sortBubble(bubblesortarray_ptr, size);
+  uint menuChoise;
 
-  for (size_t i = 0; i < size; i++) {
-    std::cout << i << " => " << bubblesortarray_ptr[i] << std::endl;
-  }
+  std::cout << "1 сортировка пузырьком" << std::endl;
+  std::cout << "2 сортировка вставкой" << std::endl;
+  std::cout << "3 сортировка ДЗ" << std::endl;
 
-  std::cout << "selection sort" << std::endl;
-  int selectionsortarray[size]{3, 1, 7, -6, 9, 2, 6, -9, -3};
-  int *selectionsortarray_ptr{selectionsortarray};
+  std::cout << "Выберете пункт: ";
+  std::cin >> menuChoise;
 
-  // Заполение массива случайными занчениями в диапазоне -9999 до 9999
-  for (int i = 0; i < size; i++) {
-    selectionsortarray_ptr[i] =
-        rand() % (9999 + 9999 + 1) - 9999;  //(max-min+1)+min
-    std::cout << i << " => " << selectionsortarray_ptr[i] << std::endl;
-  }
+  switch (menuChoise) {
+    case 1: {
+      std::cout << "Сортировка пузырьком: " << std::endl;
 
-  sortBubble(selectionsortarray_ptr, size);
+      int bubblesortarray[MAX_SIZE];
+      int *bubblesortarray_ptr{bubblesortarray};
 
-  for (size_t i = 0; i < size; i++) {
-    std::cout << i << " => " << selectionsortarray_ptr[i] << std::endl;
+      std::cout << "Введите размер массива: ";
+      std::cin >> arraySize;
+
+      fillArray(bubblesortarray, arraySize);
+
+      printArray(bubblesortarray, arraySize, "Массив до сортировки");
+
+      sortBubble(bubblesortarray, arraySize);
+
+      printArray(bubblesortarray, arraySize, "Массив после сортировки");
+
+      break;
+    }
+    case 2:
+
+    {
+      std::cout << "Сортировка вставкой: " << std::endl;
+
+      std::cout << "selection sort" << std::endl;
+
+      int selectionsortarray[MAX_SIZE];
+      int *selectionsortarray_ptr{selectionsortarray};
+
+      std::cout << "Введите размер массива: ";
+      std::cin >> arraySize;
+
+      fillArray(selectionsortarray, arraySize);
+
+      printArray(selectionsortarray, arraySize, "");
+
+      sortBubble(selectionsortarray, arraySize);
+
+      printArray(selectionsortarray, arraySize, "");
+
+      break;
+    }
+    case 3: {
+      std::cout << "Сортировка ДЗ: " << std::endl;
+
+      int tasksortarray[MAX_SIZE];
+      int *tasksortarray_ptr{tasksortarray};
+
+      std::cout << "Введите размер массива: ";
+      std::cin >> arraySize;
+      /*
+       * Заполняем массив случайными значениями
+       */
+      fillArray(tasksortarray, arraySize);
+      /*
+       * Сортровка массива согласно алгоритма
+       */
+      sortArray(tasksortarray, arraySize);
+
+      break;
+    }
+    default:
+      std::cout << "Ничего не выбрано" << std::endl;
   }
 
   // Заполение массива случайными занчениями в диапазоне -20 до 20

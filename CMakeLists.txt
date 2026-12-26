@@ -16,18 +16,28 @@ FetchContent_Declare(
 )
 
 FetchContent_MakeAvailable(googletest)
-
+#===================================================================================================#
+#                                        fmt (libfmt)                                               #
+#===================================================================================================#
+find_package(fmt REQUIRED)
+message(STATUS "fmt version: ${fmt_VERSION}")
 #===================================================================================================#
 #                                    Библиотека tsk001                                              #
 #===================================================================================================#
 add_library(tsk001 STATIC
     include/tsk001/tsk001.cpp
+    include/bubble_sort/bubblesort.cpp
+    include/bubble_sort/bubblesort.hpp
+    include/selection_sort/selectionsort.cpp
+    include/selection_sort/selectionsort.hpp
 )
 
 target_include_directories(tsk001
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
+
+target_link_libraries(tsk001 PUBLIC fmt::fmt)
 #===================================================================================================#
 #                         Библиотека "Сортировка пузырьком"                                         #
 #===================================================================================================#
@@ -40,6 +50,8 @@ target_include_directories(BubbleSort
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
+
+target_link_libraries(BubbleSort PUBLIC fmt::fmt)
 #===================================================================================================#
 #                          Библиотека "Сортировка выбором"                                          #
 #===================================================================================================#
@@ -52,6 +64,8 @@ target_include_directories(SelectionSort
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
+
+target_link_libraries(SelectionSort PUBLIC fmt::fmt)
 #===================================================================================================#
 #                               Основная программа                                                  #
 #===================================================================================================#
@@ -59,12 +73,13 @@ add_executable(cpp-003
     src/main.cpp
 )
 
-# Подключаем библиотеки tsk001, tsk002, tsk003, tsk004
+# Подключаем библиотеки tsk001, BubbleSort, SelectionSort
 target_link_libraries(cpp-003
     PRIVATE
         tsk001
         BubbleSort
         SelectionSort
+        fmt::fmt
 )
                 
 set_target_properties(cpp-003 PROPERTIES
@@ -84,7 +99,8 @@ target_link_libraries(
     tests
     PRIVATE
         tsk001
-        GTest::gtest_main)
+        GTest::gtest_main
+        fmt::fmt)
 
 include(GoogleTest)
 
